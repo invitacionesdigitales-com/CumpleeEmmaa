@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cumpleaños de Emma - Aesthetic Marine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@200;300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilo Base y Fondo Acuarela Limpio e Idéntico */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            background: #f4f7f9;
+            background: radial-gradient(circle at 50% 30%, #ffffff 0%, #eef5f8 50%, #dce9f0 100%);
+            color: #1d1d1f;
+            text-align: center;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Contenedor Principal Suave */
+        .tarjeta-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 60px 24px;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Tipografías Finas y Elegantes */
+        h1 {
+            font-family: 'Alex Brush', cursive;
+            font-size: 4.5rem;
+            font-weight: 300;
+            color: #1a4263;
+            margin: 0 0 5px 0;
+            letter-spacing: 1px;
+        }
+
+        .subtitulo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 200;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #637b8f;
+            margin-bottom: 40px;
+        }
+
+        /* Contenedor del Reloj */
+        .contenedor-reloj {
+            margin: 40px auto;
+            width: 100%;
+            max-width: 420px;
+            background: transparent;
+        }
+
+        /* Bloque de Información Limpio */
+        .bloque-info {
+            margin-top: 40px;
+            padding: 20px 10px;
+            position: relative;
+        }
+
+        .dato-item {
+            margin: 35px 0;
+        }
+
+        .dato-item span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #8fa4b5;
+            margin-bottom: 8px;
+        }
+
+        .dato-item p {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 300;
+            color: #243e56;
+            letter-spacing: -0.5px;
+        }
+
+        /* Botón Único de Ver Ubicación Interactivo */
+        .btn-maps {
+            display: inline-block;
+            background: #4a769b;
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(74, 118, 155, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-maps:hover {
+            background: #365b7a;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(74, 118, 155, 0.35);
+        }
+
+        .no-faltes {
+            font-family: 'Alex Brush', cursive;
+            font-size: 3.8rem;
+            color: #4a769b;
+            margin-top: 50px;
+            animation: latidoSuave 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes latidoSuave {
+            0% { transform: scale(1); opacity: 0.85; }
+            100% { transform: scale(1.03); opacity: 1; }
+        }
+
+        /* ==========================================
+           FAUNA Y BICHITOS MARINOS INTERACTIVOS (ANIMADOS)
+           ========================================== */
+        
+        .elemento-marino {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Algas Estéticas */
+        .alga-izquierda {
+            bottom: -10px;
+            left: -20px;
+            width: 120px;
+            transform-origin: bottom center;
+            animation: balanceoHoja 7s ease-in-out infinite alternate;
+            opacity: 0.4;
+        }
+
+        .alga-derecha {
+            bottom: -10px;
+            right: -20px;
+            width: 110px;
+            transform-origin: bottom center;
+            animation: balanceoHoja 9s ease-in-out infinite alternate-reverse;
+            opacity: 0.4;
+        }
+
+        @keyframes balanceoHoja {
+            0% { transform: rotate(-4deg); }
+            100% { transform: rotate(5deg); }
+        }
+
+        /* Tortugas Nadando por el fondo */
+        .tortuga-animada {
+            width: 75px;
+            height: auto;
+            opacity: 0.45;
+        }
+
+        .t1 {
+            top: 15%;
+            animation: nadarIzquierda 28s linear infinite;
+        }
+
+        .t2 {
+            top: 70%;
+            animation: nadarDerecha 32s linear infinite;
+        }
+
+        @keyframes nadarIzquierda {
+            0% { right: -90px; transform: rotate(-10deg); }
+            50% { transform: rotate(5deg); }
+            100% { right: 115%; transform: rotate(-10deg); }
+        }
+
+        @keyframes nadarDerecha {
+            0% { left: -90px; transform: rotate(10deg) scaleX(-1); }
+            50% { transform: rotate(-5deg) scaleX(-1); }
+            100% { left: 115%; transform: rotate(10deg) scaleX(-1); }
+        }
+
+        /* Medusa Flotante Sutil */
+        .medusa-animada {
+            width: 60px;
+            left: 10%;
+            top: 45%;
+            opacity: 0.4;
+            animation: flotarMedusa 6s infinite ease-in-out alternate;
+        }
+
+        @keyframes flotarMedusa {
+            0% { transform: translateY(0) rotate(-5deg); }
+            100% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Estrellas de Mar y Burbujas desde abajo */
+        .burbuja-fina {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(143, 164, 181, 0.25);
+            border-radius: 50%;
+            bottom: -30px;
+            animation: flotarUp 16s infinite linear;
+            z-index: 2;
+        }
+
+        .estrella-flotante {
+            position: fixed;
+            bottom: -40px;
+            width: 24px;
+            height: 24px;
+            opacity: 0.35;
+            animation: flotarUp 22s infinite linear;
+            z-index: 2;
+        }
+
+        @keyframes flotarUp {
+            0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-110vh) rotate(360deg) translateX(30px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <svg class="elemento-marino alga-izquierda" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20,200 Q40,130 25,80 Q15,40 35,0 Q45,40 35,80 Q50,130 30,200 Z" fill="#6091a1"/>
+        <path d="M50,200 Q30,140 45,90 Q55,50 40,10 Q60,50 55,90 Q40,140 60,200 Z" fill="#8bb5c4"/>
+    </svg>
+
+    <svg class="elemento-marino alga-derecha" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80,200 Q60,130 75,80 Q85,40 65,0 Q55,40 65,80 Q50,130 70,200 Z" fill="#6091a1"/>
+        <path d="M40,200 Q60,140 45,90 Q35,50 50,10 Q20,50 35,90 Q50,140 30,200 Z" fill="#9ec5d3"/>
+    </svg>
+
+    <svg class="elemento-marino tortuga-animada t1" viewBox="0 0 100 75" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 30,35 C 30,15 70,15 70,35 C 70,50 60,55 50,55 C 40,55 30,50 30,35 Z" fill="#437799" />
+        <path d="M 70,30 C 75,28 85,28 85,35 C 85,42 75,42 70,40" fill="#6fa4c7" />
+        <path d="M 65,22 C 72,12 80,15 78,22" fill="#6fa4c7" />
+        <path d="M 35,22 C 28,12 20,15 22,22" fill="#6fa4c7" />
+        <path d="M 65,48 C 72,58 80,55 78,48" fill="#6fa4c7" />
+        <path d="M 35,48 C 28,58 20,55 22,48" fill="#6fa4c7" />
+    </svg>
+
+    <svg class="elemento-marino tortuga-animada t2" viewBox="0 0 100 75" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 30,35 C 30,15 70,15 70,35 C 70,50 60,55 50,55 C 40,55 30,50 30,35 Z" fill="#4d82a1" />
+        <path d="M 70,30 C 75,28 85,28 85,35 C 85,42 75,42 70,40" fill="#7cb1d4" />
+        <path d="M 65,22 C 72,12 80,15 78,22" fill="#7cb1d4" />
+        <path d="M 35,22 C 28,12 20,15 22,22" fill="#7cb1d4" />
+        <path d="M 65,48 C 72,58 80,55 78,48" fill="#7cb1d4" />
+        <path d="M 35,48 C 28,58 20,55 22,48" fill="#7cb1d4" />
+    </svg>
+
+    <svg class="elemento-marino medusa-animada" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30,45 C30,25 70,25 70,45 C70,50 65,52 60,50 C55,48 50,52 45,50 C40,48 35,52 30,45 Z" fill="#6393b0"/>
+        <path d="M35,50 C35,60 38,70 36,80 M45,49 C45,62 42,70 44,83 M55,49 C55,62 58,70 56,83 M65,50 C65,60 62,70 64,80" stroke="#467391" stroke-width="2" fill="none"/>
+    </svg>
+
+    <svg class="elemento-marino estrella-flotante" style="left: 15%; animation-duration: 20s;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12,2 L14.7,8.6 L21.8,9.2 L16.4,13.9 L18,21 L12,17.3 L6,21 L7.6,13.9 L2.2,9.2 L9.3,8.6 Z" fill="#5486ab"/>
+    </svg>
+    <svg class="elemento-marino estrella-flotante" style="left: 75%; animation-duration: 24s; animation-delay: 3s;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12,2 L14.7,8.6 L21.8,9.2 L16.4,13.9 L18,21 L12,17.3 L6,21 L7.6,13.9 L2.2,9.2 L9.3,8.6 Z" fill="#6fa2c7"/>
+    </svg>
+
+    <div class="burbuja-fina" style="width: 10px; height: 10px; left: 25%; animation-duration: 12s;"></div>
+    <div class="burbuja-fina" style="width: 14px; height: 14px; left: 60%; animation-duration: 15s; animation-delay: 2s;"></div>
+
+    <div class="tarjeta-container">
+        <h1>Cumpleaños de Emma</h1>
+        <div class="subtitulo">Te invito a festejar</div>
+
+        <div class="contenedor-reloj">
+            <script>(function(d, s, id) { var js, pjs = d.getElementsByTagName(s)[0]; if (d.getElementById(id)) return; js = d.createElement(s); js.id = id; js.src = "//www.tickcounter.com/static/js/loader.js"; pjs.parentNode.insertBefore(js, pjs); }(document, "script", "tickcounter-sdk"));</script>
+            <a data-type="countdown" data-id="10768535" class="tickcounter" style="display:block; left:0; width:100%; height:0; position:relative; padding-bottom:25%; margin:0 auto;" title="cuanto falta" href="//www.tickcounter.com/">cuanto falta</a>
+        </div>
+
+        <div class="bloque-info">
+            <div class="dato-item">
+                <span>¿Cuándo?</span>
+                <p>Sábado, 26 de Septiembre</p>
+            </div>
+            
+            <div class="dato-item">
+                <span>Horario</span>
+                <p>13:00 a 16:00 hs</p>
+            </div>
+            
+            <div class="dato-item">
+                <span>Lugar</span>
+                <p>El Tala 266</p>
+                <a href="https://maps.google.com/?q=El+Tala+266,+General+Juan+Madariaga" target="_blank" class="btn-maps">Ver Ubicación</a>
+            </div>
+
+            <div class="no-faltes">¡No faltes!</div>
+        </div>
+    </div>
+
+</body>
+</html>
